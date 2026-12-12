@@ -1,0 +1,14 @@
+{
+  "model": "XGBoost",
+  "threshold": 0.9645386338233948,
+  "beta": 1.0,
+  "smote_ratio": 0.1,
+  "best_params": {
+    "subsample": 0.7,
+    "scale_pos_weight": 1,
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.2,
+    "colsample_bytree": 0.8
+  }
+}

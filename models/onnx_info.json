@@ -1,0 +1,10 @@
+{
+  "variant": "FP32",
+  "input_name": "input",
+  "n_features": 30,
+  "input_dtype": "float32",
+  "proba_output_index": 1,
+  "threshold": 0.9645386338233948,
+  "feature_order_file": "feature_columns.json",
+  "pipeline": "raw features -> scaler.joblib (RobustScaler) -> fraud_model.onnx -> proba[:,1] >= threshold"
+}

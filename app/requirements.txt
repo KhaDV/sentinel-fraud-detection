@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+joblib
+xgboost
+onnxruntime
+matplotlib
+psutil
+fastapi
+uvicorn
+python-multipart
+streamlit
+httpx
+openpyxl

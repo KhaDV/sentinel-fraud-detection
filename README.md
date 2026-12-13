@@ -31,5 +31,5 @@ Format input: CSV dengan kolom `Time`, `V1`..`V28`, `Amount` (kolom `Class` opsi
     ├── data/       consistency_samples.csv
     └── docs/       figures/ (grafik); benchmark.csv dibuat oleh `cli.py benchmark`
 
-Catatan: `docs/benchmark.csv` belum ada sampai kamu menjalankan `python app/cli.py benchmark`
+Catatan: `docs/benchmark.csv` sudah disertakan; jalankan `python app/cli.py benchmark` untuk memperbaruinya di mesin sendiri.
 (tab benchmark di dashboard akan kosong sebelum itu).

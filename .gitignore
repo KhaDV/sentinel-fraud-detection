@@ -6,3 +6,5 @@ __pycache__/
 Thumbs.db
 data/*.csv
 !data/consistency_samples.csv
+
+!data/demo_upload.csv

@@ -38,7 +38,7 @@ class FraudDetector:
     def predict_proba(self, df):
         out = self.session.run(None, {self.input_name: self.scale(df)})
         probs = out[1]
-        if isinstance(probs, list):  # ZipMap output: one {label: probability} dict per row
+        if isinstance(probs, list):
             return np.array([p[1] for p in probs], dtype=float)
         return probs[:, 1].astype(float)
 

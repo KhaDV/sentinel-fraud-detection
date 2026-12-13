@@ -23,7 +23,6 @@ header[data-testid="stHeader"]{background:transparent}
 .block-container{max-width:1300px;margin:1rem auto;padding:1.8rem 2rem 2.2rem 2rem!important;border-radius:32px;
  background:linear-gradient(160deg,rgba(148,163,184,.40),rgba(51,65,85,.56) 42%,rgba(15,23,42,.78));
  border:1px solid rgba(255,255,255,.10);box-shadow:0 30px 80px rgba(0,0,0,0.60)}
-/* ===== Glass theme: top navbar (all pages) ===== */
 section[data-testid="stSidebar"],[data-testid="stSidebarCollapseButton"],[data-testid="collapsedControl"]{display:none!important}
 .st-key-topbar{position:sticky;top:.5rem;z-index:50;margin:0 0 1.2rem 0;padding:8px 14px;border-radius:999px;box-sizing:border-box;
  background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 36%,rgba(255,255,255,.035) 66%,rgba(191,219,254,.12));
@@ -119,10 +118,7 @@ div[data-baseweb="popover"]{z-index:999!important}
 [data-testid="stSlider"] [role="slider"]{background:#bfdbfe!important;box-shadow:0 0 12px rgba(191,219,254,.8)}
 div[data-testid="stCaptionContainer"] *{color:rgba(243,238,246,.7)!important}
 div[data-testid="stExpander"]{background:rgba(8,14,28,.62);border:1px solid rgba(255,255,255,.06);border-radius:20px}
-/* ===== Scrollbar matching the theme ===== */
-/* Chrome 121+ ignores ::-webkit-scrollbar when scrollbar-color/width is set, so reset first */
 *{scrollbar-width:auto!important;scrollbar-color:auto!important}
-/* Custom accent: neutral track, soft rounded accent thumb */
 *::-webkit-scrollbar{width:10px;height:10px;background:#0b1020}
 *::-webkit-scrollbar-track{background:#0b1020}
 *::-webkit-scrollbar-thumb{background:rgba(96,165,250,.55);border-radius:999px;border:2px solid #0b1020;min-height:48px}
@@ -131,17 +127,14 @@ div[data-testid="stExpander"]{background:rgba(8,14,28,.62);border:1px solid rgba
 *::-webkit-scrollbar-button{display:none;width:0;height:0}
 *::-webkit-scrollbar-corner{background:#0b1020}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin!important;scrollbar-color:#60a5fa #0b1020!important}}
-/* ===== Tab ===== */
 [data-baseweb="tab-list"]{gap:.4rem;overflow-x:auto}
 button[data-baseweb="tab"]{background:transparent;color:rgba(243,238,246,.65);padding:6px 14px}
 button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 [data-baseweb="tab-highlight"]{background:linear-gradient(90deg,#bfdbfe,#3b82f6)!important;height:3px;border-radius:99px}
 [data-baseweb="tab-border"]{background:rgba(255,255,255,.08)!important}
-/* ===== Compact upload card (after data is loaded) ===== */
 .st-key-upl_compact .csub,.st-key-upl_compact .ctitle{display:none}
 .st-key-upl_compact [data-testid="stFileUploaderDropzone"]{padding:.6rem .8rem}
 .st-key-upl_compact [data-testid="stFileUploaderDropzoneInstructions"] small{display:none}
-/* ===== Desktop: fit one screen ===== */
 @media (min-width:992px){
  .block-container{margin:.6rem auto;padding:1.1rem 1.6rem 1.2rem 1.6rem!important}
  .hdr{margin-bottom:.8rem}.welcome{font-size:1.6rem}
@@ -155,7 +148,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .welcome{font-size:1.35rem}.wrow{padding:5px 0}.tile{padding:8px 12px}.tv{font-size:1.15rem}
  .bignum{font-size:1.8rem}.hdr{margin-bottom:.5rem}
 }
-/* ===== Phone / small screen ===== */
 @media (max-width:991px){
  .block-container{max-width:100%;margin:.4rem;padding:1rem .85rem 1.2rem .85rem!important;border-radius:22px}
  [data-testid="stHorizontalBlock"]{gap:.7rem}
@@ -181,7 +173,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .welcome{font-size:1.15rem}
  .status{display:none}
 }
-/* ===== Page transitions ===== */
 @keyframes masuk0{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes masuk1{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes masuk2{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -190,7 +181,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .st-key-page2{animation:masuk2 .5s cubic-bezier(.22,1,.36,1) backwards}
 .st-key-page3{animation:masuk0 .5s cubic-bezier(.22,1,.36,1) backwards}
 .st-key-page4{animation:masuk1 .5s cubic-bezier(.22,1,.36,1) backwards}
-/* hide old page content while the new page loads */
 [class*="st-key-page"] [data-stale="true"]{opacity:.35;transition:opacity .2s}
 .st-key-nav label[data-testid="stRadioOption"]{transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
 .st-key-nav label[data-testid="stRadioOption"]:hover{transform:translateY(-1px)}
@@ -205,7 +195,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .table-wrap.pg-next-1{animation:tblNext1 .32s cubic-bezier(.22,1,.36,1) backwards}
 .table-wrap.pg-prev-0{animation:tblPrev0 .32s cubic-bezier(.22,1,.36,1) backwards}
 .table-wrap.pg-prev-1{animation:tblPrev1 .32s cubic-bezier(.22,1,.36,1) backwards}
-/* ===== Unified glass for every card ===== */
 .card,.result,[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .card-marker),[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .cta-marker),div[data-testid="stExpander"]{
  background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 36%,rgba(255,255,255,.035) 66%,rgba(191,219,254,.12)),rgba(8,14,28,.5)!important;
  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
@@ -213,7 +202,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  box-shadow:inset 0 1px 0 rgba(0,0,0,0.70),0 18px 50px rgba(0,0,0,0.40)}
 [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .card-marker){background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important}
 .card.total{background:radial-gradient(circle at 18% 25%,rgba(96,165,250,.5),transparent 55%),rgba(10,16,30,.5)!important}
-/* ===== Navbar: one row, no wrapping ===== */
 .st-key-topbar{padding:8px 12px}
 .st-key-topbar [data-testid="stMarkdownContainer"] p{margin:0}
 .st-key-nav [data-testid="stRadioGroup"]{flex-wrap:nowrap!important}
@@ -221,7 +209,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .st-key-nav label[data-testid="stRadioOption"] p{font-size:.85rem!important}
 .st-key-tb_tune{width:fit-content}
 .st-key-tb_tune button{white-space:nowrap;width:auto;min-height:38px}
-/* ===== Monitoring window pills ===== */
 .st-key-mon_w{display:flex;justify-content:flex-end;margin:0 0 .6rem 0}
 .st-key-mon_w [data-testid="stRadioGroup"]{flex-direction:row;gap:.35rem}
 .st-key-mon_w label[data-testid="stRadioOption"]{padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);margin:0}
@@ -229,7 +216,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .st-key-mon_w label[data-testid="stRadioOption"] p{color:rgba(243,238,246,.7)!important;margin:0;font-weight:500}
 .st-key-mon_w label[data-testid="stRadioOption"][data-selected="true"]{background:linear-gradient(135deg,#bfdbfe,#3b82f6);border-color:transparent}
 .st-key-mon_w label[data-testid="stRadioOption"][data-selected="true"] p{color:#0b1220!important;font-weight:600}
-/* ===== Top bar alignment ===== */
 .st-key-topbar [data-testid="stColumn"]{display:flex;flex-direction:column;justify-content:center}
 .st-key-topbar [data-testid="stElementContainer"]{margin:0!important}
 .st-key-topbar [data-testid="stVerticalBlock"]{gap:0!important}
@@ -237,34 +223,27 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .st-key-tb_tune{margin-right:12px}
 .st-key-tb_tune button{height:40px!important;min-height:40px!important}
 .st-key-tb_user button{height:40px!important;width:40px!important;min-width:40px!important}
-/* ===== Buttons: one size and radius across the app ===== */
 .stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button{height:40px!important;min-height:40px!important;border-radius:14px!important;padding:0 1.2rem!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-/* ===== Top bar: centered brand, right-aligned actions ===== */
 .st-key-topbar [data-testid="stColumn"]:first-child [data-testid="stMarkdownContainer"]{display:flex;align-items:center;min-height:48px}
 .st-key-topbar [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"]{justify-content:flex-end}
 .st-key-topbar [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{width:auto!important;flex:0 0 auto!important;min-width:0!important}
 .gs-brand{height:48px;align-items:center}
 .gs-logo{margin:0}
-/* ===== Paged table: compact, no stretched columns ===== */
 .table-wrap.pg-table{margin-top:.2rem}
 .pg-table table.dk{width:auto;min-width:100%}
 .pg-table table.dk th,.pg-table table.dk td{padding:7px 18px;white-space:nowrap}
 .pg-table table.dk th:first-child,.pg-table table.dk td:first-child{text-align:left}
-/* ===== Brand: sit centered in the top bar ===== */
 .gs-brand{position:relative;top:-6px}
-/* ===== Compare tables: fit their content, no stretched columns ===== */
 .cmp-table{margin-top:.4rem}
 .cmp-table table.dk{width:100%;max-width:680px}
 .cmp-table table.dk th,.cmp-table table.dk td{padding:8px 16px;white-space:nowrap}
 .cmp-table table.dk th:first-child,.cmp-table table.dk td:first-child{text-align:left}
-/* ===== Phone layout (screens 768px and narrower) ===== */
 @media (max-width: 768px){
  header[data-testid="stHeader"]{display:none!important}
  .block-container{padding:12px 12px 120px 12px!important;max-width:100%!important}
  .welcome{font-size:1.35rem!important}
  .card{padding:14px!important}
  .stButton>button,.stDownloadButton>button,[data-testid="stFormSubmitButton"]>button{width:100%!important}
- /* Navbar becomes a bottom tab bar */
  .st-key-topbar{position:fixed!important;left:8px;right:8px;bottom:8px;top:auto!important;z-index:999;border-radius:22px!important;padding:6px 8px!important;margin:0!important}
  .st-key-topbar [data-testid="stColumn"]:first-child{display:none!important}
  .st-key-topbar [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:6px!important}
@@ -273,17 +252,14 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .st-key-nav [data-testid="stRadioGroup"]{justify-content:flex-start!important}
  .st-key-nav label[data-testid="stRadioOption"]{padding:6px 10px!important;height:40px!important}
  .st-key-nav label[data-testid="stRadioOption"] p{font-size:.72rem!important}
- /* Threshold and avatar become icon-only buttons */
  .st-key-tb_tune{margin-right:4px}
  .st-key-tb_tune button{min-width:40px!important;padding:0 8px!important}
  .st-key-tb_tune button p{font-size:0!important}
  .st-key-tb_tune button p span{font-size:1.1rem!important}
  .st-key-tb_user button{margin:0}
- /* Tables scroll inside their own box */
  .table-wrap{overflow-x:auto!important}
  table.dk{font-size:.8rem!important}
 }
-/* ===== Phone: smaller type and tighter spacing ===== */
 @media (max-width: 768px){
  .stApp h1{font-size:1.15rem!important}
  .stApp h2,.stApp h3{font-size:.95rem!important}
@@ -297,7 +273,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  table.dk th,table.dk td{padding:5px 8px!important;font-size:.72rem!important}
  .block-container{padding-top:8px!important}
 }
-/* ===== Phone bottom taskbar: compact ===== */
 @media (max-width: 768px){
  .st-key-topbar{bottom:6px!important;left:6px!important;right:6px!important;border-radius:18px!important;padding:3px 6px!important;min-height:0!important}
  .st-key-topbar [data-testid="stVerticalBlock"],.st-key-topbar [data-testid="stHorizontalBlock"]{gap:4px!important;min-height:0!important}
@@ -312,7 +287,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .st-key-topbar [data-testid="stColumn"]{padding:0!important}
  .block-container{padding-bottom:84px!important}
 }
-/* ===== Phone taskbar: icon-only tabs, no scrollbar ===== */
 @media (max-width: 768px){
  .st-key-nav label[data-testid="stRadioOption"]{height:32px!important;min-height:32px!important;padding:0 9px!important}
  .st-key-nav label[data-testid="stRadioOption"] p{font-size:0!important;line-height:1!important}
@@ -322,7 +296,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .st-key-nav [data-testid="stRadioGroup"]>div{flex:0 0 auto!important}
  .st-key-nav label[data-testid="stRadioOption"]::after{top:-4px!important;right:-4px!important;font-size:.55rem!important;min-width:14px!important;height:14px!important}
 }
-/* ===== Phone: show the logo only, and stop KPI row clipping ===== */
 @media (max-width: 768px){
  .st-key-topbar [data-testid="stColumn"]:first-child{display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important}
  .st-key-topbar .gs-bn,.st-key-topbar .gs-bs{display:none!important}
@@ -330,7 +303,6 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
  .st-key-topbar .gs-logo{width:30px!important;height:30px!important}
  .st-key-topbar .gs-logo svg{width:16px!important;height:16px!important}
 }
-/* ===== Taskbar click feedback (desktop + phone) ===== */
 @keyframes navPillIn{from{transform:scale(.86);opacity:.4}to{transform:scale(1);opacity:1}}
 @keyframes navIconPop{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
 @keyframes navDotPop{from{transform:scale(0)}to{transform:scale(1)}}
@@ -344,14 +316,12 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 @media (prefers-reduced-motion: reduce){
  .st-key-nav label[data-testid="stRadioOption"],.st-key-nav label[data-testid="stRadioOption"] p span,.st-key-nav label[data-testid="stRadioOption"]::after{animation:none!important;transition:none!important}
 }
-/* ===== Phone: center the Sentinel logo in the taskbar ===== */
 @media (max-width: 768px){
  .st-key-topbar [data-testid="stColumn"]:first-child{align-self:center!important}
  .st-key-topbar [data-testid="stColumn"]:first-child [data-testid="stMarkdownContainer"]{min-height:0!important;height:auto!important;display:flex!important;align-items:center!important}
  .st-key-topbar [data-testid="stColumn"]:first-child [data-testid="stMarkdownContainer"] p{margin:0!important}
  .st-key-topbar .gs-brand{position:relative!important;top:-4px!important;height:auto!important;margin:0!important;align-items:center!important}
 }
-/* ===== Sentinel logo: white mark, no colored disc ===== */
 .gs-logo{background:rgba(255,255,255,.12)!important;border:1.5px solid #ffffff!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
 .gs-logo img{display:block}
 .gs-logo svg,.gs-logo svg *{stroke:#ffffff!important;fill:none}
@@ -459,7 +429,6 @@ EYE = (
 
 
 def nav_badges(n_flag, has_data):
-    """Small badges on menu items: fraud count (Dashboard) and an orange dot when no data is loaded (Upload Data)."""
     base = '.st-key-nav [data-testid="stRadioGroup"]>div:nth-child(%d) label::after'
     rules = []
     if has_data and n_flag:
@@ -587,7 +556,6 @@ const slot = () => (W-M.l-M.r)/(view.b-view.a+2*pad());
 const X = i => M.l + (i-view.a+pad())*slot();
 const Y = v => H-M.b - v/yMax()*(H-M.t-M.b);
 
-// smooth curve that never overshoots the real values (monotone cubic)
 function tangents(y){
   const d = y.slice(1).map((v,i)=>v-y[i]);
   return y.map((_,i)=>{
@@ -609,14 +577,12 @@ function draw(){
   g.clearRect(0,0,W,H);
   g.font = "11px Poppins,'Segoe UI',sans-serif"; g.lineWidth=1;
 
-  // sumbu Y
   const ticks = mode==='rank' ? [0,.25,.5,.75,1] : (()=>{const st=Math.max(1,Math.ceil(yMax()/4)),a=[];for(let v=0;v<=yMax();v+=st)a.push(v);return a;})();
   g.textAlign='right'; g.textBaseline='middle';
   ticks.forEach(v=>{
     g.strokeStyle='rgba(255,255,255,.07)'; g.beginPath(); g.moveTo(M.l,Y(v)); g.lineTo(W-M.r,Y(v)); g.stroke();
     g.fillStyle='#bfb3c7'; g.fillText(mode==='rank'?v.toFixed(2):v, M.l-8, Y(v));
   });
-  // sumbu X
   g.textAlign='center'; g.textBaseline='top';
   const step = Math.max(1, Math.ceil((view.b-view.a)/Math.max(2,Math.floor((W-M.l-M.r)/48))));
   for(let i=Math.ceil(view.a/step)*step; i<=Math.min(view.b, n()-1); i+=step)
@@ -626,7 +592,6 @@ function draw(){
 
   g.save(); g.beginPath(); g.rect(M.l, 0, W-M.l-M.r, H-M.b+2); g.clip();
   if(mode==='hour'){
-    // batang membulat bergradasi
     const w = clamp(slot()*.64, 2, 46);
     s.y.forEach((v,i)=>{
       const x=X(i)-w/2, top=Y(v*grow), h=Math.max(Y(0)-top, 3*grow), r=Math.min(w/2,8,h);
@@ -648,7 +613,6 @@ function draw(){
   g.restore();
   if(mode==='rank'){ g.fillStyle='#fda4af'; g.textAlign='right'; g.textBaseline='bottom'; g.fillText('Threshold '+D.thr.toFixed(2)+' · '+D.nf.toLocaleString('en-US')+' flagged', W-M.r, M.t-4); }
 
-  // titik aktif
   if(hover>=0 && hover<n()){
     const px=X(hover), py=Y(s.y[hover]*grow);
     if(mode==='rank'){
@@ -725,7 +689,6 @@ def chart_data(res):
     flag = res["is_fraud"] == 1
     nf = int(flag.sum())
 
-    # peringkat skor: dibatasi supaya browser tetap ringan walau CSV-nya besar
     order = res["fraud_probability"].sort_values(ascending=False, kind="stable")
     top = res.loc[order.index[: max(500, min(nf + 200, 5000))]]
     rank_tips = [
@@ -767,9 +730,9 @@ PHONE_SCALE = 0.8
 
 
 def embed(html, height):
-    if hasattr(st, "iframe"):  # newer Streamlit
+    if hasattr(st, "iframe"):
         st.iframe(html, height=height)
-    else:  # older Streamlit
+    else:
         import streamlit.components.v1 as components
         components.html(html, height=height)
 
@@ -789,7 +752,6 @@ __CSS__
 </style></head><body>__BODY__<script>
 const D = __DATA__;
 const ease = k => 1-Math.pow(1-k,3);
-// animation plays once, the first time the widget scrolls into view
 function onSeen(fn,off){
   let shown=false;
   new IntersectionObserver(es=>{ const r=es[es.length-1].intersectionRatio;
@@ -851,7 +813,6 @@ D.forEach((c,i)=>{
   const raw=c.spark.length>1?c.spark:[c.spark[0],c.spark[0]];
   const m=Math.min(raw.length,16), v=Array.from({length:m},(_,j)=>raw[Math.round(j*(raw.length-1)/(m-1))]);
   const max=Math.max(...v)||1, x=j=>j/(m-1)*100, y=j=>36-v[j]/max*32;
-  // monotone curve: smooth, never overshoots the real values
   const d=v.slice(1).map((_,j)=>y(j+1)-y(j)), t=v.map((_,j)=>{const a=d[j-1],b=d[j]; return a===undefined?b:b===undefined?a:a*b<=0?0:2*a*b/(a+b);});
   let path=`M${x(0)},${y(0)}`; const h=100/(m-1)/3;
   for(let j=0;j<m-1;j++) path+=` C${x(j)+h},${y(j)+t[j]/3} ${x(j+1)-h},${y(j+1)-t[j+1]/3} ${x(j+1)},${y(j+1)}`;
@@ -952,15 +913,13 @@ onSeen(
 
 
 def pick(col, label, options):
-    """Dropdown selection only, not typeable."""
     try:
         return col.selectbox(label, options, filter_mode=None)
-    except TypeError:  # older Streamlit has no filter_mode: show as choice buttons
+    except TypeError:
         return col.radio(label, options, horizontal=True)
 
 
 def pick_columns(res, ids):
-    """Comparison table: one column per transaction."""
     rows = res.loc[ids]
     base = pd.DataFrame({
         "Prob. fraud": rows["fraud_probability"].map("{:.4f}".format),
@@ -974,7 +933,7 @@ def pick_columns(res, ids):
     return base.T
 
 
-@getattr(st, "fragment", lambda f: f)  # only this part reruns
+@getattr(st, "fragment", lambda f: f)
 def detail_section(res):
     h, dl = st.columns([3, 2], vertical_alignment="center")
     h.markdown('<div class="ctitle" style="padding:6px 4px">Transaction Details</div>', unsafe_allow_html=True)
@@ -984,22 +943,25 @@ def detail_section(res):
     if cache.get("key") != ek:
         cache.clear()
         cache["key"] = ek
-    if "csv" not in cache:
-        cache["csv"] = res.to_csv(index=False).encode()
-    if "xlsx" in cache:
-        d1.download_button("⬇️ Excel (.xlsx)", cache["xlsx"], "detection_results.xlsx",
-                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-    elif d1.button("Prepare Excel (.xlsx)", use_container_width=True):
-        try:
-            with st.spinner("Preparing Excel file..."):
-                xbuf = io.BytesIO()
-                with pd.ExcelWriter(xbuf, engine="openpyxl") as xw:
-                    res.to_excel(xw, index=False, sheet_name="Results")
-                cache["xlsx"] = xbuf.getvalue()
+
+    def build_xlsx():
+        xbuf = io.BytesIO()
+        with pd.ExcelWriter(xbuf, engine="openpyxl") as xw:
+            res.to_excel(xw, index=False, sheet_name="Results")
+        return xbuf.getvalue()
+
+    exports = (
+        (d1, "xlsx", "Excel (.xlsx)", "detection_results.xlsx",
+         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", build_xlsx),
+        (d2, "csv", "CSV", "detection_results.csv", "text/csv", lambda: res.to_csv(index=False).encode()),
+    )
+    for box, key, label, fname, mime, build in exports:
+        if key in cache:
+            box.download_button(f"⬇️ {label}", cache[key], fname, mime, use_container_width=True)
+        elif box.button(f"Prepare {label}", key=f"prep_{key}", use_container_width=True):
+            with st.spinner(f"Preparing {label}..."):
+                cache[key] = build()
             st.rerun(scope="fragment")
-        except ImportError:
-            d1.error("Excel needs openpyxl")
-    d2.download_button("⬇️ CSV", cache["csv"], "detection_results.csv", "text/csv", use_container_width=True)
 
     f1, f2, f3 = st.columns([1.3, 1.3, 1])
     kind = pick(f1, "Show", ["All", "FRAUD", "NORMAL"])
@@ -1221,7 +1183,6 @@ def page_single():
 
 
 def psi(base_counts, cur_counts):
-    """Population Stability Index: how far the score distribution has shifted from the baseline."""
     e = np.clip(base_counts / max(base_counts.sum(), 1), 1e-4, None)
     a = np.clip(cur_counts / max(cur_counts.sum(), 1), 1e-4, None)
     return float(np.sum((a - e) * np.log(a / e)))
@@ -1342,7 +1303,7 @@ def page_monitor():
     win = (res["Time"] // (w * 3600)).astype(int)
     bins = [0, 0.01, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0001]
     hist = lambda s: np.histogram(s, bins=bins)[0]
-    MIN_N = 30  # PSI on tiny windows is noise, so they are shown but not scored
+    MIN_N = 30
     idxs = sorted(win.unique())
     good = [i for i in idxs if (win == i).sum() >= MIN_N]
     base = hist(res.loc[win == good[0], "fraud_probability"]) if good else None

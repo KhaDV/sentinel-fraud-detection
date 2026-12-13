@@ -1,4 +1,3 @@
-"""Benchmark inference speed, throughput, size, and consistency: joblib vs ONNX."""
 
 import argparse
 import sys
@@ -13,11 +12,10 @@ APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-from core import FraudDetector, MODEL_DIR, ROOT  # noqa: E402
+from core import FraudDetector, MODEL_DIR, ROOT
 
 
 def find_joblib_model(model_dir: Path) -> Path:
-    """Locate the trained classifier .joblib/.pkl file (excluding scaler)."""
     preferred = ["fraud_model.joblib", "model.joblib", "best_model.joblib", "xgb_model.joblib"]
     for name in preferred:
         p = model_dir / name
@@ -38,7 +36,6 @@ def find_joblib_model(model_dir: Path) -> Path:
 
 
 def make_batch(x: np.ndarray, size: int) -> np.ndarray:
-    """Tile or slice feature matrix to exact batch size."""
     if len(x) >= size:
         return np.ascontiguousarray(x[:size], dtype=np.float32)
     reps = int(np.ceil(size / len(x)))
@@ -46,7 +43,6 @@ def make_batch(x: np.ndarray, size: int) -> np.ndarray:
 
 
 def measure_ms(fn, x: np.ndarray, warmup: int, repeats: int) -> float:
-    """Run warmup and return median inference latency in milliseconds."""
     for _ in range(warmup):
         fn(x)
     times = []
@@ -84,7 +80,6 @@ def main():
     def run_onnx(x: np.ndarray) -> np.ndarray:
         return det.session.run(None, {det.input_name: x})[1][:, 1]
 
-    # Verifikasi konsistensi prediksi antara joblib dan ONNX
     p_jb = np.asarray(run_joblib(x_base), dtype=np.float64)
     p_ox = np.asarray(run_onnx(x_base), dtype=np.float64)
     max_diff = float(np.max(np.abs(p_jb - p_ox)))

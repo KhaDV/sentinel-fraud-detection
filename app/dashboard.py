@@ -7,7 +7,7 @@ import streamlit as st
 from core import FraudDetector, ROOT, MODEL_DIR
 
 from pathlib import Path as _P
-st.set_page_config(page_title="Sentinel · Fraud Detection", page_icon=str(_P(__file__).parent / "sentinel_favicon.png"), layout="wide")
+st.set_page_config(page_title="Sentinel · Deteksi Penipuan", page_icon=str(_P(__file__).parent / "sentinel_favicon.png"), layout="wide")
 
 CSS = """
 <style>
@@ -326,6 +326,20 @@ button[data-baseweb="tab"][aria-selected="true"]{color:#f3eef6}
 .gs-logo img{display:block}
 .gs-logo svg,.gs-logo svg *{stroke:#ffffff!important;fill:none}
 .gs-logo svg circle[fill]:not([fill="none"]){fill:#ffffff!important}
+.st-key-topbar [data-testid="stHorizontalBlock"]{align-items:center!important;flex-wrap:nowrap!important}
+.st-key-topbar [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;align-items:center!important;gap:.45rem!important}
+.st-key-topbar .gs-bs{white-space:nowrap!important}
+@media (min-width: 769px){
+ .st-key-topbar [data-testid="stColumn"]:has(.gs-brand),.st-key-topbar [data-testid="stColumn"]:has(.st-key-tb_tune){flex:0 0 auto!important;width:auto!important;min-width:0!important}
+ .st-key-topbar [data-testid="stColumn"]:has(.st-key-nav){flex:1 1 0!important;min-width:0!important;width:auto!important}
+ .st-key-nav [data-testid="stRadioGroup"]{gap:.18rem!important;justify-content:center!important}
+ .st-key-nav label[data-testid="stRadioOption"]{padding:6px 10px!important;height:36px!important}
+ .st-key-nav [data-testid="stRadioGroup"]>div:first-child label[data-testid="stRadioOption"]{padding-right:18px!important}
+ .st-key-nav label[data-testid="stRadioOption"]::after{top:-8px!important;right:-7px!important;pointer-events:none}
+ .st-key-nav label[data-testid="stRadioOption"] p{font-size:.8rem!important}
+ .st-key-tb_tune{margin-right:2px!important}
+ .st-key-tb_tune button{padding:0 12px!important;font-size:.8rem!important}
+}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -401,19 +415,19 @@ if not st.session_state.get("user"):
             st.markdown(
                 '<div style="display:flex;justify-content:center;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;color:#f3eef6;padding-top:16px">'
                 '<img src="data:image/png;base64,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" alt="Sentinel" style="width:34px;height:34px;object-fit:contain">Sentinel</div>'
-                '<div class="csub" style="margin:.4rem 0 1.2rem">Enter your username to continue</div>',
+                '<div class="csub" style="margin:.4rem 0 1.2rem">Masukkan nama pengguna untuk melanjutkan</div>',
                 unsafe_allow_html=True,
             )
             with st.form("login_form", border=False):
                 uname = st.text_input("Username", placeholder="e.g. Rakha", max_chars=32, label_visibility="collapsed")
-                ok = st.form_submit_button("Continue →", use_container_width=True)
+                ok = st.form_submit_button("Lanjutkan →", use_container_width=True)
             if ok:
                 clean = uname.strip()
                 if clean:
                     st.session_state.user = clean
                     st.rerun()
                 else:
-                    st.warning("Please enter a username.")
+                    st.warning("Silakan masukkan nama pengguna.")
     st.stop()
 
 
@@ -485,11 +499,11 @@ def current():
         return None
     p = st.session_state.proba
     flag = (p >= thr).astype(int)
-    return raw.assign(fraud_probability=p, is_fraud=flag, label=np.where(flag == 1, "FRAUD", "NORMAL"))
+    return raw.assign(fraud_probability=p, is_fraud=flag, label=np.where(flag == 1, "PENIPUAN", "NORMAL"))
 
 
 def badge(label):
-    return f'<span class="badge {"bad" if label == "FRAUD" else "ok"}">{label}</span>'
+    return f'<span class="badge {"bad" if label == "PENIPUAN" else "ok"}">{label}</span>'
 
 
 def html_table(d, cls=""):
@@ -530,8 +544,8 @@ canvas.drag{cursor:grabbing}
 @media(max-width:700px){.z{display:none}button{padding:0 12px}}
 </style></head><body>
 <div class="bar">
- <button id="b-hour" class="on">Hourly</button><button id="b-rank">Score Ranking</button><span class="sp"></span>
- <button class="z" id="zin" title="Zoom in">＋</button><button class="z" id="zout" title="Zoom out">－</button><button class="z" id="zreset">Reset</button>
+ <button id="b-hour" class="on">Per jam</button><button id="b-rank">Peringkat skor</button><span class="sp"></span>
+ <button class="z" id="zin" title="Perbesar">＋</button><button class="z" id="zout" title="Perkecil">－</button><button class="z" id="zreset">Atur ulang</button>
 </div>
 <div id="wrap"><canvas id="c" tabindex="0"></canvas><div id="tip"></div></div>
 <script>
@@ -611,7 +625,7 @@ function draw(){
     g.beginPath(); g.moveTo(M.l,Y(D.thr)); g.lineTo(W-M.r,Y(D.thr)); g.stroke(); g.setLineDash([]);
   }
   g.restore();
-  if(mode==='rank'){ g.fillStyle='#fda4af'; g.textAlign='right'; g.textBaseline='bottom'; g.fillText('Threshold '+D.thr.toFixed(2)+' · '+D.nf.toLocaleString('en-US')+' flagged', W-M.r, M.t-4); }
+  if(mode==='rank'){ g.fillStyle='#fda4af'; g.textAlign='right'; g.textBaseline='bottom'; g.fillText('Ambang batas '+D.thr.toFixed(2)+' · '+D.nf.toLocaleString('en-US')+' flagged', W-M.r, M.t-4); }
 
   if(hover>=0 && hover<n()){
     const px=X(hover), py=Y(s.y[hover]*grow);
@@ -692,7 +706,7 @@ def chart_data(res):
     order = res["fraud_probability"].sort_values(ascending=False, kind="stable")
     top = res.loc[order.index[: max(500, min(nf + 200, 5000))]]
     rank_tips = [
-        f"<b>Rank {i}</b><br>Transaction #{idx}<br>Score {p:.2%}<br>Amount {a:,.2f} · Hour {h}<br>{lab}"
+        f"<b>Peringkat {i}</b><br>Transaksi #{idx}<br>Skor {p:.2%}<br>Nilai {a:,.2f} · Jam {h}<br>{lab}"
         for i, (idx, p, a, h, lab) in enumerate(
             zip(top.index, top["fraud_probability"], top["Amount"], hrs.loc[top.index], top["label"]), start=1
         )
@@ -703,7 +717,7 @@ def chart_data(res):
     total = hrs.value_counts().reindex(hours, fill_value=0)
     amount = res.loc[flag, "Amount"].groupby(hrs[flag]).sum().reindex(hours, fill_value=0)
     hour_tips = [
-        f"<b>Hour {h}</b><br>{int(f)} fraud of {int(t)} transactions<br>Flagged amount {a:,.2f}"
+        f"<b>Jam {h}</b><br>{int(f)} penipuan dari {int(t)} transaksi<br>Nilai yang ditandai {a:,.2f}"
         for h, f, t, a in zip(hours, fraud, total, amount)
     ]
 
@@ -711,9 +725,9 @@ def chart_data(res):
         "thr": float(thr),
         "nf": nf,
         "rank": {"y": top["fraud_probability"].astype(float).tolist(), "tips": rank_tips, "offset": 1,
-                 "initial": min(len(top), max(40, nf * 4)), "xlabel": "Transaction rank (highest score first)", "ylabel": "Fraud score"},
+                 "initial": min(len(top), max(40, nf * 4)), "xlabel": "Peringkat transaksi (skor tertinggi dulu)", "ylabel": "Skor penipuan"},
         "hour": {"y": fraud.astype(int).tolist(), "tips": hour_tips, "offset": 0,
-                 "initial": len(hours), "xlabel": "Hours since first transaction", "ylabel": "Fraud count"},
+                 "initial": len(hours), "xlabel": "Jam sejak transaksi pertama", "ylabel": "Jumlah penipuan"},
     }
 
 
@@ -787,10 +801,10 @@ def kpi_cards(res):
         "amount": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.5c-1-1.5-6-1.5-6 .8s6 1.2 6 3.5-5 2.3-6 .7"/>',
     }
     cards = [
-        {"label": "Total transactions", "value": n, "dec": 0, "unit": "", "color": "#60a5fa", "icon": icon["total"], "spark": run_total.tolist()},
-        {"label": "Fraud detected", "value": nf, "dec": 0, "unit": "", "color": "#fb7185", "icon": icon["fraud"], "spark": run_fraud.astype(int).tolist()},
-        {"label": "Fraud rate", "value": nf / n * 100, "dec": 2, "unit": "%", "color": "#7dd3fc", "icon": icon["rate"], "spark": run_rate.tolist()},
-        {"label": "Flagged amount", "value": float(res.loc[flag, "Amount"].sum()), "dec": 0, "unit": "", "color": "#e0f2fe", "icon": icon["amount"], "spark": run_amount.tolist()},
+        {"label": "Total transaksi", "value": n, "dec": 0, "unit": "", "color": "#60a5fa", "icon": icon["total"], "spark": run_total.tolist()},
+        {"label": "Penipuan terdeteksi", "value": nf, "dec": 0, "unit": "", "color": "#fb7185", "icon": icon["fraud"], "spark": run_fraud.astype(int).tolist()},
+        {"label": "Tingkat penipuan", "value": nf / n * 100, "dec": 2, "unit": "%", "color": "#7dd3fc", "icon": icon["rate"], "spark": run_rate.tolist()},
+        {"label": "Nilai yang ditandai", "value": float(res.loc[flag, "Amount"].sum()), "dec": 0, "unit": "", "color": "#e0f2fe", "icon": icon["amount"], "spark": run_amount.tolist()},
     ]
     css = """
 .g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -818,7 +832,7 @@ D.forEach((c,i)=>{
   for(let j=0;j<m-1;j++) path+=` C${x(j)+h},${y(j)+t[j]/3} ${x(j+1)-h},${y(j+1)-t[j+1]/3} ${x(j+1)},${y(j+1)}`;
   const el=document.createElement('div'); el.className='box k'; el.style.setProperty('--c',c.color); el.style.animationDelay=(i*90)+'ms';
   el.innerHTML=`<div class="top"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></span>${c.label}</div><div class="v">0</div>
-  <div class="sp" title="Running trend over time"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.color}" stop-opacity=".35"/><stop offset="1" stop-color="${c.color}" stop-opacity="0"/></linearGradient></defs>
+  <div class="sp" title="Tren berjalan"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.color}" stop-opacity=".35"/><stop offset="1" stop-color="${c.color}" stop-opacity="0"/></linearGradient></defs>
   <path d="${path} L100,40 L0,40 Z" fill="url(#g${i})"/><path d="${path}" fill="none" stroke="${c.color}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="dot" style="top:${y(m-1)/40*100}%"></span></div>`;
   g.appendChild(el);
 });
@@ -848,19 +862,19 @@ circle{fill:none;stroke-width:22;transition:stroke-width .2s;cursor:pointer}circ
 .mid b{font-size:32px}
 .leg{display:flex;gap:18px;font-size:13px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 """
-    body = """<div class="box"><h3>Fraud vs Normal</h3>
+    body = """<div class="box"><h3>Penipuan vs Normal</h3>
 <div class="wrap"><svg width="230" height="230" viewBox="0 0 230 230"><circle id="n" cx="115" cy="115" r="95" stroke="#334155"/><circle id="f" cx="115" cy="115" r="95" stroke="#fb7185"/></svg>
 <div class="mid"><b id="pc"></b><span class="sub" id="cap"></span></div></div>
-<div class="leg"><span><i style="background:#fb7185"></i>Fraud <b id="lf"></b></span><span><i style="background:#334155"></i>Normal <b id="ln"></b></span></div></div>"""
+<div class="leg"><span><i style="background:#fb7185"></i>Penipuan <b id="lf"></b></span><span><i style="background:#334155"></i>Normal <b id="ln"></b></span></div></div>"""
     js = """
 const C=2*Math.PI*95, tot=D.fraud+D.normal, pf=D.fraud/tot, $=i=>document.getElementById(i);
 $('lf').textContent=D.fraud.toLocaleString('en-US'); $('ln').textContent=D.normal.toLocaleString('en-US');
-const base=()=>{ $('pc').textContent=(pf*100).toFixed(pf<.01?2:1)+'%'; $('cap').textContent='fraud detected'; };
+const base=()=>{ $('pc').textContent=(pf*100).toFixed(pf<.01?2:1)+'%'; $('cap').textContent='penipuan terdeteksi'; };
 function draw(k){
   const a=pf*C*k, b=(1-pf)*C*k;
   $('f').style.strokeDasharray=a+' '+C; $('n').style.strokeDasharray=b+' '+C; $('n').style.strokeDashoffset=-a;
 }
-[['f','fraud','Fraud'],['n','normal','Normal']].forEach(([id,key,name])=>{
+[['f','fraud','Penipuan'],['n','normal','Normal']].forEach(([id,key,name])=>{
   $(id).onmouseenter=()=>{ $('pc').textContent=D[key].toLocaleString('en-US'); $('cap').textContent=name; };
   $(id).onmouseleave=base;
 });
@@ -883,7 +897,7 @@ BAR_CSS = """
 
 def score_hist(res):
     counts = np.histogram(res["fraud_probability"], bins=10, range=(0, 1))[0]
-    data = [{"v": int(c), "lab": f"{i / 10:.1f}", "tip": f"Score {i / 10:.1f}–{(i + 1) / 10:.1f}: {c:,} transactions",
+    data = [{"v": int(c), "lab": f"{i / 10:.1f}", "tip": f"Skor {i / 10:.1f}–{(i + 1) / 10:.1f}: {c:,} transaksi",
              "color": "#fb7185" if (i + 1) / 10 > thr else "#60a5fa"} for i, c in enumerate(counts)]
     js = """
 const max=Math.log1p(Math.max(...D.map(d=>d.v)))||1, box=document.querySelector('.cols');
@@ -894,7 +908,7 @@ onSeen(
   ()=>document.querySelectorAll('.bar').forEach(b=>{b.style.transition='none';b.style.height='0';})
 );
 """
-    widget(BAR_CSS, '<div class="box"><h3>Score Distribution</h3><div class="sub">log scale</div><div class="cols"></div></div>', js, data, 380)
+    widget(BAR_CSS, '<div class="box"><h3>Distribusi skor</h3><div class="sub">skala log</div><div class="cols"></div></div>', js, data, 380)
 
 
 def amount_bars(res):
@@ -909,7 +923,7 @@ onSeen(
   ()=>document.querySelectorAll('.bar').forEach(b=>{b.style.transition='none';b.style.width='0';})
 );
 """
-    widget(BAR_CSS, '<div class="box"><h3>Fraud by Amount</h3></div>', js, data, 380)
+    widget(BAR_CSS, '<div class="box"><h3>Penipuan menurut nilai</h3></div>', js, data, 380)
 
 
 def pick(col, label, options):
@@ -922,10 +936,10 @@ def pick(col, label, options):
 def pick_columns(res, ids):
     rows = res.loc[ids]
     base = pd.DataFrame({
-        "Prob. fraud": rows["fraud_probability"].map("{:.4f}".format),
+        "Prob. penipuan": rows["fraud_probability"].map("{:.4f}".format),
         "Result": rows["label"].map(badge),
         "Amount": rows["Amount"].map("{:,.2f}".format),
-        "Hour": (rows["Time"] // 3600).astype(int).astype(str),
+        "Jam": (rows["Time"] // 3600).astype(int).astype(str),
     })
     if "Class" in rows.columns:
         base["Actual class"] = rows["Class"].astype(str)
@@ -936,7 +950,7 @@ def pick_columns(res, ids):
 @getattr(st, "fragment", lambda f: f)
 def detail_section(res):
     h, dl = st.columns([3, 2], vertical_alignment="center")
-    h.markdown('<div class="ctitle" style="padding:6px 4px">Transaction Details</div>', unsafe_allow_html=True)
+    h.markdown('<div class="ctitle" style="padding:6px 4px">Detail transaksi</div>', unsafe_allow_html=True)
     d1, d2 = dl.columns(2)
     ek = (st.session_state.get("source"), len(res), round(float(thr), 4))
     cache = st.session_state.setdefault("_export", {})
@@ -958,15 +972,15 @@ def detail_section(res):
     for box, key, label, fname, mime, build in exports:
         if key in cache:
             box.download_button(f"⬇️ {label}", cache[key], fname, mime, use_container_width=True)
-        elif box.button(f"Prepare {label}", key=f"prep_{key}", use_container_width=True):
-            with st.spinner(f"Preparing {label}..."):
+        elif box.button(f"Siapkan {label}", key=f"prep_{key}", use_container_width=True):
+            with st.spinner(f"Menyiapkan {label}..."):
                 cache[key] = build()
             st.rerun(scope="fragment")
 
     f1, f2, f3 = st.columns([1.3, 1.3, 1])
-    kind = pick(f1, "Show", ["All", "FRAUD", "NORMAL"])
-    order = pick(f2, "Sort by", ["Highest score", "Lowest score", "Largest amount", "Latest time"])
-    size = pick(f3, "Rows per page", [10, 20, 50])
+    kind = pick(f1, "Tampilkan", ["All", "PENIPUAN", "NORMAL"])
+    order = pick(f2, "Urutkan", ["Highest score", "Lowest score", "Largest amount", "Latest time"])
+    size = pick(f3, "Baris per halaman", [10, 20, 50])
     col, asc = {"Highest score": ("fraud_probability", False), "Lowest score": ("fraud_probability", True),
                 "Largest amount": ("Amount", False), "Latest time": ("Time", False)}[order]
     view = res if kind == "All" else res[res["label"] == kind]
@@ -978,12 +992,12 @@ def detail_section(res):
     options = base_opts + [i for i in kept if i not in base_opts]
     ids = []
     if len(res) < 2:
-        st.info("Cannot compare: only 1 transaction was uploaded (need at least 2).")
+        st.info("Tidak bisa membandingkan: hanya 1 transaksi yang diunggah (minimal 2).")
     elif len(options) < 2:
-        st.info("Cannot compare: fewer than 2 transactions match this filter.")
+        st.info("Tidak bisa membandingkan: kurang dari 2 transaksi cocok dengan filter ini.")
     else:
         fmt = lambda i: f"#{i} · {res.at[i, 'fraud_probability']:.1%} · {res.at[i, 'Amount']:,.2f}"
-        st.markdown('<div class="muted" style="margin:.2rem 0 .35rem">Compare transactions (2–4)</div>', unsafe_allow_html=True)
+        st.markdown('<div class="muted" style="margin:.2rem 0 .35rem">Bandingkan transaksi (2–4)</div>', unsafe_allow_html=True)
         with st.form("cmp_form", border=False):
             c1, c2, c3, c4, btn = st.columns([1.4, 1.4, 1.4, 1.4, 0.9], vertical_alignment="center")
             picks = [
@@ -991,20 +1005,20 @@ def detail_section(res):
                               key=f"cmp_{n}", format_func=fmt, label_visibility="collapsed")
                 for n, col in enumerate((c1, c2, c3, c4), start=1)
             ]
-            submitted = btn.form_submit_button("Compare", use_container_width=True)
+            submitted = btn.form_submit_button("Bandingkan", use_container_width=True)
         seen, dup_msgs = {}, []
         for n, val in enumerate(picks, start=1):
             if val is None or val not in res.index:
                 continue
             if val in seen:
-                dup_msgs.append(f"Transaction #{val} is already selected in Tx {seen[val]} (duplicate in Tx {n}).")
+                dup_msgs.append(f"Transaksi #{val} is already selected in Tx {seen[val]} (duplicate in Tx {n}).")
             else:
                 seen[val] = n
         ids = list(seen)
         if dup_msgs:
             st.warning(" ".join(dup_msgs))
         elif submitted and len(ids) == 1:
-            st.warning("Please select at least 2 different transactions to compare.")
+            st.warning("Pilih minimal 2 transaksi berbeda untuk dibandingkan.")
     if len(ids) >= 2:
         st.markdown(html_table(pick_columns(res, ids), "cmp-table"), unsafe_allow_html=True)
         feats = [c for c in det.features if c.startswith("V") and c in res.columns]
@@ -1016,7 +1030,7 @@ def detail_section(res):
             st.markdown('<div class="muted" style="margin-top:.8rem">Most different features</div>' + html_table(diff, "cmp-table"), unsafe_allow_html=True)
 
     if view.empty:
-        st.info("No transactions match this filter.")
+        st.info("Tidak ada transaksi yang cocok dengan filter ini.")
         return
     pages = (len(view) - 1) // size + 1
     st.session_state.pg = min(max(st.session_state.get("pg", 1), 1), pages)
@@ -1025,7 +1039,7 @@ def detail_section(res):
     d = pd.DataFrame({"Time": show["Time"].map("{:,.0f}".format), "Amount": show["Amount"].map("{:,.2f}".format)})
     if "Class" in show.columns:
         d["Class"] = show["Class"]
-    d["Prob. fraud"] = show["fraud_probability"].map("{:.4f}".format)
+    d["Prob. penipuan"] = show["fraud_probability"].map("{:.4f}".format)
     d["Result"] = show["label"].map(badge)
     pg_dir = st.session_state.get("pg_dir", "next")
     st.markdown(html_table(d, f"pg-table pg-{pg_dir}-{st.session_state.pg % 2}"), unsafe_allow_html=True)
@@ -1036,19 +1050,19 @@ def detail_section(res):
 
     a, b, c = st.columns([1, 2, 1], vertical_alignment="center")
     a.button("← Previous", on_click=move, args=(-1,), disabled=st.session_state.pg <= 1, use_container_width=True)
-    b.markdown(f'<div class="muted" style="text-align:center">Page {st.session_state.pg} of {pages:,} · {len(view):,} transactions</div>', unsafe_allow_html=True)
+    b.markdown(f'<div class="muted" style="text-align:center">Halaman {st.session_state.pg} dari {pages:,} · {len(view):,} transaksi</div>', unsafe_allow_html=True)
     c.button("Next →", on_click=move, args=(1,), disabled=st.session_state.pg >= pages, use_container_width=True)
 
 
 def page_upload():
-    header("Add transaction data")
+    header("Tambah data transaksi")
     st.markdown('<div style="height:7vh"></div>', unsafe_allow_html=True)
     _, mid, _ = st.columns([1, 2, 1])
     with mid:
         with st.container(border=True):
             st.markdown('<div class="cta-marker"></div>', unsafe_allow_html=True)
-            st.markdown('<div class="ctitle center" style="padding:22px 0 14px;font-size:1.4rem">Upload transactions</div>', unsafe_allow_html=True)
-            st.file_uploader("CSV or Excel file", type=["csv", "xlsx"], key="uploader", on_change=load_upload, label_visibility="collapsed")
+            st.markdown('<div class="ctitle center" style="padding:22px 0 14px;font-size:1.4rem">Unggah transaksi</div>', unsafe_allow_html=True)
+            st.file_uploader("File CSV atau Excel", type=["csv", "xlsx"], key="uploader", on_change=load_upload, label_visibility="collapsed")
             st.markdown('<div class="muted" style="text-align:center;font-size:.85rem;margin-bottom:10px">Format file: kolom <b>Time</b>, <b>V1–V28</b>, dan <b>Amount</b> wajib ada; kolom <b>Class</b> opsional.</div>', unsafe_allow_html=True)
             demo_csv, demo_xlsx = ROOT / "data" / "demo_upload.csv", ROOT / "data" / "demo_upload.xlsx"
             if demo_csv.exists() or demo_xlsx.exists():
@@ -1062,24 +1076,24 @@ def page_upload():
                 st.error(st.session_state.err)
             if st.session_state.get("raw") is not None:
                 st.markdown(f'<div class="muted" style="text-align:center">Loaded: {st.session_state.source} · {len(st.session_state.raw):,} rows</div>', unsafe_allow_html=True)
-                st.button("Clear data", on_click=clear_data, use_container_width=True)
+                st.button("Hapus data", on_click=clear_data, use_container_width=True)
     st.markdown('<div style="height:14vh"></div>', unsafe_allow_html=True)
 
 
 def page_dashboard():
-    header("Suspicious transaction overview")
+    header("Ringkasan transaksi mencurigakan")
     res = current()
     if res is None:
         with st.container(border=True):
-            st.markdown('<div class="ctitle center" style="padding:8px 0">No data yet</div>', unsafe_allow_html=True)
-            st.button("Upload data", on_click=lambda: st.session_state.update(nav="Upload Data"), use_container_width=True)
+            st.markdown('<div class="ctitle center" style="padding:8px 0">Belum ada data</div>', unsafe_allow_html=True)
+            st.button("Unggah data", on_click=lambda: st.session_state.update(nav="Upload Data"), use_container_width=True)
         return
     kpi_cards(res)
 
     left, right = st.columns([2.1, 1])
     with left:
         with st.container(border=True):
-            st.markdown('<div class="card-marker"></div><div class="ctitle">Fraud Trend</div>', unsafe_allow_html=True)
+            st.markdown('<div class="card-marker"></div><div class="ctitle">Penipuan Trend</div>', unsafe_allow_html=True)
             show_chart(res)
     with right:
         donut(res)
@@ -1088,18 +1102,18 @@ def page_dashboard():
     with c1:
         top = res.sort_values("fraud_probability", ascending=False).head(5)
         rows = "".join(
-            f'<div class="wrow"><div class="wico">{i + 1}</div><div class="wmid"><div class="wname">Transaction #{idx}</div>'
-            f'<div class="wsub">Amount {r.Amount:,.2f} · Hour {int(r.Time // 3600)}</div></div>'
-            f'<div class="wright"><div class="wprice" style="color:{"#fb7185" if r.label == "FRAUD" else "#60a5fa"}">{r.fraud_probability:.1%}</div></div></div>'
+            f'<div class="wrow"><div class="wico">{i + 1}</div><div class="wmid"><div class="wname">Transaksi #{idx}</div>'
+            f'<div class="wsub">Nilai {r.Amount:,.2f} · Jam {int(r.Time // 3600)}</div></div>'
+            f'<div class="wright"><div class="wprice" style="color:{"#fb7185" if r.label == "PENIPUAN" else "#60a5fa"}">{r.fraud_probability:.1%}</div></div></div>'
             for i, (idx, r) in enumerate(top.iterrows())
         )
-        st.markdown(f'<div class="card topcard"><div class="ctitle" style="margin-bottom:.4rem">Most Suspicious</div>{rows}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="card topcard"><div class="ctitle" style="margin-bottom:.4rem">Paling mencurigakan</div>{rows}</div>', unsafe_allow_html=True)
     with c2:
         score_hist(res)
     with c3:
         amount_bars(res)
 
-    names = ["Details"] + (["Evaluation"] if "Class" in res.columns else [])
+    names = ["Detail"] + (["Evaluasi"] if "Class" in res.columns else [])
     with st.container(border=True):
         st.markdown('<div class="card-marker"></div>', unsafe_allow_html=True)
         tabs = st.tabs(names)
@@ -1114,10 +1128,10 @@ def page_dashboard():
                 rc = tp / (tp + fn) if tp + fn else 0
                 f1 = 2 * pr * rc / (pr + rc) if pr + rc else 0
                 st.markdown(
-                    '<div class="ctitle" style="padding:6px 4px">Evaluation against actual labels</div>'
+                    '<div class="ctitle" style="padding:6px 4px">Evaluasi against actual labels</div>'
                     + tiles([
                         (f"{pr:.3f}", "Precision", "", ""), (f"{rc:.3f}", "Recall", "", ""), (f"{f1:.3f}", "F1", "", ""),
-                        (f"{tp}", "Fraud caught", "", "ok"), (f"{fn}", "Fraud missed", "", "bad" if fn else "ok"), (f"{fp}", "False alarms", "", "bad" if fp else "ok"),
+                        (f"{tp}", "Penipuan tertangkap", "", "ok"), (f"{fn}", "Penipuan terlewat", "", "bad" if fn else "ok"), (f"{fp}", "Alarm palsu", "", "bad" if fp else "ok"),
                     ], three=True),
                     unsafe_allow_html=True,
                 )
@@ -1126,27 +1140,27 @@ def page_dashboard():
 def page_single():
     raw = st.session_state.get("raw")
     if raw is None:
-        header("Check a single transaction")
+        header("Periksa satu transaksi")
         with st.container(border=True):
-            st.markdown('<div class="ctitle center" style="padding:8px 0">Upload data first to check transactions</div>', unsafe_allow_html=True)
-            st.markdown('<div class="muted" style="text-align:center">Go to Upload Data and load a CSV or XLSX file.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="ctitle center" style="padding:8px 0">Unggah data dulu untuk memeriksa transaksi</div>', unsafe_allow_html=True)
+            st.markdown('<div class="muted" style="text-align:center">Buka halaman Unggah Data lalu unggah file CSV atau XLSX.</div>', unsafe_allow_html=True)
         return
     src = raw
     is_up = True
-    header(f"Check a single transaction · {st.session_state.get('source', 'Uploaded data')}")
+    header(f"Periksa satu transaksi · {st.session_state.get('source', 'Uploaded data')}")
     left, right = st.columns([1, 1])
     with left:
         with st.container(border=True):
             st.markdown('<div class="card-marker"></div>', unsafe_allow_html=True)
-            st.markdown('<div class="ctitle" style="padding:8px 6px">Choose a transaction</div>', unsafe_allow_html=True)
+            st.markdown('<div class="ctitle" style="padding:8px 6px">Pilih transaksi</div>', unsafe_allow_html=True)
             limit = min(len(src), 2000)
             tag = "Tx" if is_up else "Sample"
             saved = min(st.session_state.get("tx_idx", 0), limit - 1)
             if f"sel_{is_up}" not in st.session_state:
                 st.session_state[f"sel_{is_up}"] = saved
             i = st.selectbox(
-                "Transaction", range(limit), key=f"sel_{is_up}",
-                format_func=lambda k: f"{tag} #{k if is_up else k + 1} · Amount {src['Amount'].iloc[k]:,.2f}",
+                "Transaksi", range(limit), key=f"sel_{is_up}",
+                format_func=lambda k: f"{tag} #{k if is_up else k + 1} · Nilai {src['Amount'].iloc[k]:,.2f}",
                 label_visibility="collapsed",
             )
             st.session_state.tx_idx = i
@@ -1160,26 +1174,34 @@ def page_single():
             p1.button("← Prev", on_click=step_tx, args=(-1,), disabled=i <= 0, use_container_width=True, key="tx_prev")
             p2.button("Next →", on_click=step_tx, args=(1,), disabled=i >= limit - 1, use_container_width=True, key="tx_next")
             row = src.iloc[[i]].copy()
-            row["Time"] = st.number_input("Time (seconds)", value=float(row["Time"].iloc[0]), key=f"t_{is_up}_{i}")
+            row["Time"] = st.number_input("Waktu (detik)", value=float(row["Time"].iloc[0]), key=f"t_{is_up}_{i}")
             row["Amount"] = st.number_input("Amount", value=float(row["Amount"].iloc[0]), min_value=0.0, key=f"a_{is_up}_{i}")
             if "Class" in src.columns:
-                st.caption(f"Actual label: {'FRAUD' if int(src['Class'].iloc[i]) == 1 else 'NORMAL'}")
+                st.caption(f"Actual label: {'PENIPUAN' if int(src['Class'].iloc[i]) == 1 else 'NORMAL'}")
     res = det.predict(row, thr).iloc[0]
     pr = float(res["fraud_probability"])
     bad = res["is_fraud"] == 1
     with right:
         st.markdown(
-            f'<div class="result {"bad" if bad else "ok"}"><div class="muted">Fraud probability</div><div class="big">{pr:.2%}</div>'
+            f'<div class="result {"bad" if bad else "ok"}"><div class="muted">Probabilitas penipuan</div><div class="big">{pr:.2%}</div>'
             f'<div class="bar"><div style="width:{max(pr * 100, 1.5):.2f}%"></div></div>'
-            f'<div class="verdict">{"🚨 FRAUD" if bad else "✅ NORMAL"}</div>'
-            f'<div class="muted" style="margin-top:.4rem">Threshold {thr:.2f}</div></div>',
+            f'<div class="verdict">{"🚨 PENIPUAN" if bad else "✅ NORMAL"}</div>'
+            f'<div class="muted" style="margin-top:.4rem">Ambang batas {thr:.2f}</div></div>',
             unsafe_allow_html=True,
         )
     with st.expander("View all 30 features"):
-        vals = row[det.features].T
-        vals.columns = ["value"]
-        vals["value"] = vals["value"].map("{:,.4f}".format)
-        st.markdown(html_table(vals, "cmp-table"), unsafe_allow_html=True)
+        cells = "".join(
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;'
+            f'border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(191,219,254,.12)">'
+            f'<span style="font-size:.82rem;font-weight:600;color:#93c5fd">{html.escape(str(feat))}</span>'
+            f'<span style="font-size:.84rem;font-variant-numeric:tabular-nums;color:#f3eef6">{float(row[feat].iloc[0]):,.4f}</span>'
+            f'</div>'
+            for feat in det.features
+        )
+        st.markdown(
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:4px 0">{cells}</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def psi(base_counts, cur_counts):
@@ -1190,9 +1212,9 @@ def psi(base_counts, cur_counts):
 
 def drift_status(v):
     if v < 0.1:
-        return "Stable", "ok", "#60a5fa"
+        return "Stabil", "ok", "#60a5fa"
     if v < 0.25:
-        return "Watch", "warn", "#fbbf24"
+        return "Waspada", "warn", "#fbbf24"
     return "Drift", "bad", "#fb7185"
 
 
@@ -1225,7 +1247,7 @@ function draw(){
   g.clearRect(0,0,W,H);
   const mv=maxV(), base=P.t+ih();
   g.font='11px Poppins, Segoe UI, sans-serif'; g.textBaseline='middle';
-  [[0.1,'#fbbf24','Watch 0.10'],[0.25,'#fb7185','Drift 0.25']].forEach(([v,c,l])=>{
+  [[0.1,'#fbbf24','Waspada 0.10'],[0.25,'#fb7185','Drift 0.25']].forEach(([v,c,l])=>{
     if(v>mv) return;
     const y=P.t+ih()-(v/mv)*ih();
     g.save(); g.setLineDash([4,5]); g.strokeStyle=c; g.globalAlpha=.6;
@@ -1258,7 +1280,7 @@ function showTip(){
   const p=pts[hover];
   if(!p){ tip.style.opacity=0; return; }
   const r=p.r;
-  tip.innerHTML='<b>'+r.t+'</b><br>PSI <b>'+r.psi.toFixed(4)+'</b> · '+r.st+'<br>'+r.n.toLocaleString('en-US')+' transactions · fraud '+r.rate.toFixed(2)+'%';
+  tip.innerHTML='<b>'+r.t+'</b><br>PSI <b>'+r.psi.toFixed(4)+'</b> · '+r.st+'<br>'+r.n.toLocaleString('en-US')+' transaksi · penipuan '+r.rate.toFixed(2)+'%';
   tip.style.left=Math.min(Math.max(8,p.x+14), W-210)+'px';
   tip.style.top=Math.max(4,p.y-52)+'px';
   tip.style.opacity=1;
@@ -1291,14 +1313,14 @@ def drift_widget(df, w):
 
 
 def page_monitor():
-    header("Score drift & fraud rate monitoring")
+    header("Pemantauan pergeseran skor & tingkat penipuan")
     res = current()
     if res is None:
         with st.container(border=True):
-            st.markdown('<div class="ctitle center" style="padding:8px 0">Upload data first to see monitoring</div>', unsafe_allow_html=True)
-            st.button("Upload data", on_click=lambda: st.session_state.update(nav="Upload Data"), use_container_width=True)
+            st.markdown('<div class="ctitle center" style="padding:8px 0">Unggah data dulu untuk melihat monitoring</div>', unsafe_allow_html=True)
+            st.button("Unggah data", on_click=lambda: st.session_state.update(nav="Upload Data"), use_container_width=True)
         return
-    w = st.radio("Window size", [1, 3, 6, 12], index=2, format_func=lambda h: f"{h}H",
+    w = st.radio("Ukuran window", [1, 3, 6, 12], index=2, format_func=lambda h: f"{h}H",
                  horizontal=True, key="mon_w", label_visibility="collapsed")
     win = (res["Time"] // (w * 3600)).astype(int)
     bins = [0, 0.01, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 1.0001]
@@ -1325,40 +1347,40 @@ def page_monitor():
     overall = float(res["is_fraud"].mean()) * 100
 
     st.markdown(
-        '<div class="card"><div class="ctitle" style="margin-bottom:.4rem">Summary</div>'
+        '<div class="card"><div class="ctitle" style="margin-bottom:.4rem">Ringkasan</div>'
         + tiles([
-            (f"{last:.3f}", "Latest window PSI", "", ""),
-            (f"{mx:.3f}", "Highest PSI", "", ""),
-            (f"{n_drift}", "Drift windows", "", "bad" if n_drift else "ok"),
-            (f"{overall:.2f}%", "Overall fraud rate", "", ""),
+            (f"{last:.3f}", "PSI window terbaru", "", ""),
+            (f"{mx:.3f}", "PSI tertinggi", "", ""),
+            (f"{n_drift}", "Window drift", "", "bad" if n_drift else "ok"),
+            (f"{overall:.2f}%", "Tingkat penipuan keseluruhan", "", ""),
         ])
         + "</div>",
         unsafe_allow_html=True,
     )
     with st.container(border=True):
         st.markdown(
-            '<div class="crow"><span class="ctitle">Score drift vs baseline</span>'
+            '<div class="crow"><span class="ctitle">Pergeseran skor vs baseline</span>'
             f'<span class="chip">baseline: {df["start"].iloc[0]}–{df["start"].iloc[0] + w} h</span></div>'
-            '<div class="csub" style="text-align:left;margin:.2rem 0 .4rem">PSI above 0.10 = shifting, above 0.25 = significant drift.</div>',
+            '<div class="csub" style="text-align:left;margin:.2rem 0 .4rem">PSI di atas 0,10 = mulai bergeser, di atas 0,25 = pergeseran besar.</div>',
             unsafe_allow_html=True,
         )
         drift_widget(scored, w)
     disp = pd.DataFrame({
         "Window": [f"{r.start}–{r.start + w} h" for r in df.itertuples()],
-        "Transactions": df["n"].map("{:,}".format),
-        "Fraud rate": df["rate"].map("{:.2f}%".format),
-        "Average score": df["mean"].map("{:.4f}".format),
+        "Transaksi": df["n"].map("{:,}".format),
+        "Tingkat penipuan": df["rate"].map("{:.2f}%".format),
+        "Rata-rata skor": df["mean"].map("{:.4f}".format),
         "PSI": [f"{v:.4f}" if ok else "—" for v, ok in zip(df["psi"], df["ok"])],
-        "Status": [drift_badge(v) if ok else '<span class="muted">Low data</span>' for v, ok in zip(df["psi"], df["ok"])],
+        "Status": [drift_badge(v) if ok else '<span class="muted">Data sedikit</span>' for v, ok in zip(df["psi"], df["ok"])],
     }).set_index("Window")
     with st.container(border=True):
-        st.markdown('<div class="ctitle" style="margin-bottom:.4rem">Per-window statistics</div>' + html_table(disp), unsafe_allow_html=True)
+        st.markdown('<div class="ctitle" style="margin-bottom:.4rem">Statistik per window</div>' + html_table(disp), unsafe_allow_html=True)
         if (~df["ok"]).any():
-            st.markdown(f'<div class="muted" style="font-size:.8rem;margin-top:.4rem">Windows with fewer than {MIN_N} transactions are shown for reference only and are not scored for PSI.</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="muted" style="font-size:.8rem;margin-top:.4rem">Window dengan kurang dari {MIN_N} transaksi hanya ditampilkan sebagai referensi dan tidak dihitung PSI-nya.</div>', unsafe_allow_html=True)
 
 
 def page_model():
-    header("Model performance on test data")
+    header("Performa model pada data uji")
     mp = MODEL_DIR / "metrics.json"
     if not mp.exists():
         st.info("models/metrics.json was not found.")
@@ -1366,16 +1388,16 @@ def page_model():
     m = json.load(open(mp))
     f, cm = m["test_final"]["threshold_tuned"], m["confusion_matrix"]
     st.markdown(
-        f'<div class="card"><div class="crow"><span class="ctitle">Final results · {m["best_model"]}</span><span class="chip">thr {det.threshold:.2f}</span></div>'
+        f'<div class="card"><div class="crow"><span class="ctitle">Hasil akhir · {m["best_model"]}</span><span class="chip">ambang {det.threshold:.2f}</span></div>'
         + tiles([(f"{f['Precision']:.3f}", "Precision", "", ""), (f"{f['Recall']:.3f}", "Recall", "", ""), (f"{f['F1']:.3f}", "F1", "", ""),
-                 (f"{f['PR-AUC']:.3f}", "PR-AUC", "", ""), (f"{cm['TP']}", "Fraud caught", "", "ok"), (f"{cm['FN']}", "Fraud missed", "", "bad"),
-                 (f"{cm['FP']}", "False alarms", "", "bad"), (f"{cm['TN']:,}", "Correct normal", "", "ok"), (f"{f['Accuracy']:.4f}", "Accuracy", "misleading on imbalanced data", "")], three=True)
+                 (f"{f['PR-AUC']:.3f}", "PR-AUC", "", ""), (f"{cm['TP']}", "Penipuan tertangkap", "", "ok"), (f"{cm['FN']}", "Penipuan terlewat", "", "bad"),
+                 (f"{cm['FP']}", "Alarm palsu", "", "bad"), (f"{cm['TN']:,}", "Normal benar", "", "ok"), (f"{f['Accuracy']:.4f}", "Akurasi", "menyesatkan pada data tidak seimbang", "")], three=True)
         + "</div>",
         unsafe_allow_html=True,
     )
     c1, c2 = st.columns(2)
     comp = pd.DataFrame(m["test_comparison_thr050"]).T.map("{:.3f}".format)
-    c1.markdown(f'<div class="card"><div class="ctitle">Model comparison · before tuning (threshold 0.50)</div>{html_table(comp)}</div>', unsafe_allow_html=True)
+    c1.markdown(f'<div class="card"><div class="ctitle">Perbandingan model · sebelum tuning (ambang batas 0.50)</div>{html_table(comp)}</div>', unsafe_allow_html=True)
     bp = ROOT / "docs" / "benchmark.csv"
     if bp.exists():
         bench = pd.read_csv(bp, index_col=0).T.map("{:,.3f}".format)
@@ -1412,9 +1434,9 @@ def ins_amount(S):
     nt, ft = sum(a["normal"]), sum(a["fraud"])
     data = {"labs": a["bins"], "nc": a["normal"], "fc": a["fraud"],
             "ns": [round(v / nt * 100, 1) for v in a["normal"]], "fs": [round(v / ft * 100, 1) for v in a["fraud"]]}
-    body = """<div class="box"><div class="hd"><div><h3>Transaction amount</h3><div class="sub">Fraud vs normal, by amount range</div>
-<div class="leg"><span><i style="background:#60a5fa"></i>Normal</span><span><i style="background:#fb7185"></i>Fraud</span></div></div>
-<div class="pills"><span class="pill on" id="m-s">Share %</span><span class="pill" id="m-c">Count</span></div></div>
+    body = """<div class="box"><div class="hd"><div><h3>Nilai transaksi</h3><div class="sub">Penipuan vs normal, menurut rentang nilai</div>
+<div class="leg"><span><i style="background:#60a5fa"></i>Normal</span><span><i style="background:#fb7185"></i>Penipuan</span></div></div>
+<div class="pills"><span class="pill on" id="m-s">Porsi %</span><span class="pill" id="m-c">Jumlah</span></div></div>
 <div class="cols" id="cols"></div></div>"""
     js = """
 let mode='s'; const cols=document.getElementById('cols');
@@ -1423,7 +1445,7 @@ D.labs.forEach((l,i)=>{const g=document.createElement('div');g.className='g';
 function render(){const n=mode==='s'?D.ns:D.nc,f=mode==='s'?D.fs:D.fc,mx=Math.max(...n,...f)||1;
  document.querySelectorAll('.pair').forEach((p,i)=>{const b=p.children;
   b[0].style.height=(n[i]/mx*100)+'%';b[1].style.height=(f[i]/mx*100)+'%';
-  const u=mode==='s'?'%':' tx';b[0].title='Normal '+n[i].toLocaleString('en-US')+u;b[1].title='Fraud '+f[i].toLocaleString('en-US')+u;});}
+  const u=mode==='s'?'%':' tx';b[0].title='Normal '+n[i].toLocaleString('en-US')+u;b[1].title='Penipuan '+f[i].toLocaleString('en-US')+u;});}
 ['s','c'].forEach(k=>document.getElementById('m-'+k).onclick=()=>{mode=k;
  document.getElementById('m-s').classList.toggle('on',k==='s');document.getElementById('m-c').classList.toggle('on',k==='c');render();});
 onSeen(render,()=>document.querySelectorAll('.pair .bar').forEach(b=>{b.style.transition='none';b.style.height='0';b.offsetHeight;b.style.transition='';}));
@@ -1435,8 +1457,8 @@ def ins_hourly(S):
     h = S["hourly"]
     data = {"hour": h["hour"], "fraud": h["fraud"], "total": h["total"],
             "rate": [round(f / t * 100, 3) if t else 0 for f, t in zip(h["fraud"], h["total"])]}
-    body = """<div class="box"><div class="hd"><div><h3>Fraud by elapsed hour</h3><div class="sub">Hours since first transaction (not clock time)</div></div>
-<div class="pills"><span class="pill on" id="m-r">Rate %</span><span class="pill" id="m-n">Count</span></div></div>
+    body = """<div class="box"><div class="hd"><div><h3>Penipuan menurut jam</h3><div class="sub">Jam sejak transaksi pertama (bukan jam lokal)</div></div>
+<div class="pills"><span class="pill on" id="m-r">Tingkat %</span><span class="pill" id="m-n">Jumlah</span></div></div>
 <div class="plot" id="plot"><svg id="svg"></svg><div class="tip" id="tip"></div></div></div>"""
     js = """
 let mode='r',k=0,hv=-1,G={};const plot=document.getElementById('plot'),svg=document.getElementById('svg'),tip=document.getElementById('tip');
@@ -1457,7 +1479,7 @@ function draw(){const W=plot.clientWidth,H=plot.clientHeight;if(!W||!H)return;co
  svg.innerHTML=s;}
 svg.onmousemove=e=>{if(k<1||!G.n)return;const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;
  hv=Math.max(0,Math.min(G.n-1,Math.round((mx-G.L)/(G.W-G.L-G.R)*(G.n-1))));draw();
- tip.innerHTML=`<b>Hour ${D.hour[hv]}</b><br>${D.fraud[hv]} fraud of ${D.total[hv].toLocaleString('en-US')} tx<br>Rate ${D.rate[hv].toFixed(2)}%`;
+ tip.innerHTML=`<b>Jam ${D.hour[hv]}</b><br>${D.fraud[hv]} penipuan dari ${D.total[hv].toLocaleString('en-US')} transaksi<br>Tingkat ${D.rate[hv].toFixed(2)}%`;
  tip.style.left=Math.min(G.W-130,Math.max(0,G.x(hv)+12))+'px';tip.style.top='6px';tip.style.opacity=1;};
 svg.onmouseleave=()=>{hv=-1;tip.style.opacity=0;draw();};
 function play(){hv=-1;tip.style.opacity=0;tween(1300,v=>{k=v;draw();});}
@@ -1484,9 +1506,9 @@ onSeen(()=>document.querySelectorAll('.bar').forEach((b,i)=>{b.style.width=(D[i]
 
 def ins_result(cm, f):
     tot = cm["TP"] + cm["FN"]
-    data = [{"lab": "Fraud caught", "v": cm["TP"], "mx": tot, "red": False, "txt": str(cm["TP"])},
-            {"lab": "Fraud missed", "v": cm["FN"], "mx": tot, "red": True, "txt": str(cm["FN"])},
-            {"lab": "False alarms (normal flagged)", "v": cm["FP"], "mx": tot, "red": True, "txt": str(cm["FP"])},
+    data = [{"lab": "Penipuan tertangkap", "v": cm["TP"], "mx": tot, "red": False, "txt": str(cm["TP"])},
+            {"lab": "Penipuan terlewat", "v": cm["FN"], "mx": tot, "red": True, "txt": str(cm["FN"])},
+            {"lab": "Alarm palsu (normal ditandai)", "v": cm["FP"], "mx": tot, "red": True, "txt": str(cm["FP"])},
             {"lab": "Precision", "v": f["Precision"], "mx": 1, "red": False, "txt": f"{f['Precision'] * 100:.1f}%"},
             {"lab": "Recall", "v": f["Recall"], "mx": 1, "red": False, "txt": f"{f['Recall'] * 100:.1f}%"}]
     body = f'<div class="box"><h3>Detection result on test data</h3><div class="sub">{tot} fraud cases · precision {f["Precision"]:.3f} · recall {f["Recall"]:.3f}</div><div id="rows"></div></div>'
@@ -1501,11 +1523,11 @@ onSeen(()=>document.querySelectorAll('.bar').forEach((b,i)=>{b.style.width=(D[i]
 
 
 def page_insight():
-    header("Insight & recommendations from the transaction data")
+    header("Insight dan rekomendasi dari data transaksi")
     if st.session_state.get("raw") is None:
         with st.container(border=True):
-            st.markdown('<div class="ctitle center" style="padding:8px 0">Upload data first to see insights</div>', unsafe_allow_html=True)
-            st.markdown('<div class="muted" style="text-align:center">Go to Upload Data and load a CSV or XLSX file.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="ctitle center" style="padding:8px 0">Unggah data dulu untuk melihat insight</div>', unsafe_allow_html=True)
+            st.markdown('<div class="muted" style="text-align:center">Buka halaman Unggah Data lalu unggah file CSV atau XLSX.</div>', unsafe_allow_html=True)
         return
     sp = ROOT / "docs" / "insight_stats.json"
     if not sp.exists():
@@ -1519,21 +1541,21 @@ def page_insight():
     c1, c2 = st.columns(2)
     c1.markdown(
         '<div class="card" style="min-height:150px"><div class="ctitle">Problem &amp; objective</div>'
-        '<div class="muted" style="line-height:1.6;margin-top:.4rem">Digital card payments are exposed to fraud hidden among a very large volume of normal transactions. '
-        'This analysis asks: (1) how rare and how different is fraud, (2) can a model separate it reliably, and (3) what should a payment operator do with the result.</div></div>',
+        '<div class="muted" style="line-height:1.6;margin-top:.4rem">Pembayaran kartu digital berisiko penipuan yang tersembunyi di antara jumlah transaksi normal yang sangat besar. '
+        'Analisis ini menjawab: (1) seberapa jarang dan berbeda penipuan itu, (2) apakah model dapat memisahkannya dengan andal, dan (3) tindakan apa yang sebaiknya diambil operator pembayaran.</div></div>',
         unsafe_allow_html=True,
     )
     c2.markdown(
         '<div class="card" style="min-height:150px"><div class="ctitle">Dataset</div>'
-        f'<div class="muted" style="line-height:1.6;margin-top:.4rem">Credit Card Fraud Detection (Worldline &amp; ULB Machine Learning Group), kaggle.com/datasets/mlg-ulb/creditcardfraud. European cardholders, two days of September 2013. '
-        f'{S["rows"]:,} transactions, {S["fraud"]} fraud. Variables: Time, V1–V28 (PCA-anonymised), Amount, Class. '
-        'Not Indonesian data; V1–V28 cannot be interpreted directly.</div></div>',
+        f'<div class="muted" style="line-height:1.6;margin-top:.4rem">Credit Card Fraud Detection (Worldline &amp; ULB Machine Learning Group), kaggle.com/datasets/mlg-ulb/creditcardfraud. Pemegang kartu Eropa, dua hari pada September 2013. '
+        f'{S["rows"]:,} transaksi, {S["fraud"]} penipuan. Variabel: Time, V1–V28 (hasil PCA, dianonimkan), Amount, Class. '
+        'Bukan data Indonesia; V1–V28 tidak dapat diinterpretasikan langsung.</div></div>',
         unsafe_allow_html=True,
     )
     st.markdown(
-        tiles([(f"{S['rows']:,}", "Transactions", "", ""), (f"{S['fraud']}", "Fraud cases", "", "bad"),
-               (f"{rate:.2f}%", "Fraud rate", "", "bad"), (f"{f['PR-AUC']:.3f}", "PR-AUC (test)", "", "ok"),
-               (f"{f['Recall']:.3f}", "Recall (test)", "", ""), (f"{f['Precision']:.3f}", "Precision (test)", "", "")], three=True),
+        tiles([(f"{S['rows']:,}", "Transaksi", "", ""), (f"{S['fraud']}", "Kasus penipuan", "", "bad"),
+               (f"{rate:.2f}%", "Tingkat penipuan", "", "bad"), (f"{f['PR-AUC']:.3f}", "PR-AUC (uji)", "", "ok"),
+               (f"{f['Recall']:.3f}", "Recall (uji)", "", ""), (f"{f['Precision']:.3f}", "Precision (uji)", "", "")], three=True),
         unsafe_allow_html=True,
     )
     st.markdown(gap, unsafe_allow_html=True)
@@ -1548,26 +1570,26 @@ def page_insight():
     with d:
         ins_result(cm, f)
     ins = (
-        f"<li>Fraud is extremely rare: {S['fraud']} of {S['rows']:,} transactions ({rate:.2f}%), so accuracy alone is misleading; PR-AUC, recall and precision are used.</li>"
-        f"<li>Fraud tends to be small: median amount {S['median_fraud']:.2f} vs {S['median_normal']:.2f} for normal; "
-        f"{S['share_le1_fraud']*100:.1f}% of fraud is ≤1 vs {S['share_le1_normal']*100:.1f}% of normal transactions.</li>"
-        f"<li>The model catches {cm['TP']} of {cm['TP'] + cm['FN']} fraud cases in the test set with {cm['FP']} false alarm(s); "
-        "the test set holds few fraud cases, so these figures are indicative.</li>"
-        "<li>V17, V14 and V12 correlate most with fraud, but they are PCA components and cannot be explained in business terms.</li>"
+        f"<li>Penipuan sangat jarang: {S['fraud']} dari {S['rows']:,} transaksi ({rate:.2f}%), sehingga akurasi saja menyesatkan; yang dipakai adalah PR-AUC, recall, dan precision.</li>"
+        f"<li>Penipuan cenderung bernilai kecil: median nilai {S['median_fraud']:.2f} dibanding {S['median_normal']:.2f} untuk normal; "
+        f"{S['share_le1_fraud']*100:.1f}% dari penipuan bernilai ≤1, dibanding {S['share_le1_normal']*100:.1f}% transaksi normal.</li>"
+        f"<li>Model menangkap {cm['TP']} dari {cm['TP'] + cm['FN']} kasus penipuan di data uji dengan {cm['FP']} alarm palsu; "
+        "jumlah kasus penipuan di data uji sedikit, sehingga angka ini bersifat indikatif.</li>"
+        "<li>V17, V14, dan V12 paling berkorelasi dengan penipuan, tetapi merupakan komponen PCA sehingga maknanya tidak dapat dijelaskan dari sisi bisnis.</li>"
     )
     rec = (
-        "<li>Apply extra checks (e.g. OTP or velocity limits) to repeated very-low-value transactions, a pattern consistent with card testing.</li>"
-        f"<li>Tune the threshold to the operator's priority: the current threshold {det.threshold:.2f} favours precision; lowering it raises recall at the cost of more false alarms.</li>"
-        "<li>Weigh fraud blocked against customers inconvenienced: every false alarm blocks a legitimate transaction, so review the false-alarm count before lowering the threshold.</li>"
-        "<li>Monitor score drift (Monitoring page) and retrain regularly, because fraud patterns change over time.</li>"
+        "<li>Terapkan verifikasi tambahan (misalnya OTP atau batas frekuensi) untuk transaksi bernilai sangat kecil yang berulang, karena pola ini sesuai dengan uji coba kartu.</li>"
+        f"<li>Sesuaikan threshold dengan prioritas operator: threshold saat ini {det.threshold:.2f} mengutamakan precision; menurunkannya menaikkan recall tetapi menambah alarm palsu.</li>"
+        "<li>Timbang antara penipuan yang berhasil dicegah dan nasabah yang terganggu: setiap alarm palsu memblokir transaksi sah, sehingga jumlahnya perlu ditinjau sebelum threshold diturunkan.</li>"
+        "<li>Pantau pergeseran skor di halaman Monitoring dan latih ulang model secara berkala, karena pola penipuan berubah dari waktu ke waktu.</li>"
     )
     st.markdown(gap, unsafe_allow_html=True)
     e, g = st.columns(2)
     olst = 'style="padding-left:1.2rem;margin:.6rem 0 0;line-height:1.65"'
-    e.markdown(f'<div class="card" style="min-height:300px"><div class="ctitle">Key insights</div><ol class="muted" {olst}>{ins}</ol></div>', unsafe_allow_html=True)
-    g.markdown(f'<div class="card" style="min-height:300px"><div class="ctitle">Recommendations</div><ol class="muted" {olst}>{rec}</ol></div>', unsafe_allow_html=True)
+    e.markdown(f'<div class="card" style="min-height:300px"><div class="ctitle">Insight utama</div><ol class="muted" {olst}>{ins}</ol></div>', unsafe_allow_html=True)
+    g.markdown(f'<div class="card" style="min-height:300px"><div class="ctitle">Rekomendasi</div><ol class="muted" {olst}>{rec}</ol></div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="muted" style="font-size:.8rem;margin:10px 4px 24px">Limitations: 2013 European data, 48-hour window, Time is elapsed seconds (not local clock time), small number of fraud cases in the test set.</div>',
+        '<div class="muted" style="font-size:.8rem;margin:10px 4px 24px">Batasan: 2013 European data, 48-hour window, Time is elapsed seconds (not local clock time), small number of fraud cases in the test set.</div>',
         unsafe_allow_html=True,
     )
 
